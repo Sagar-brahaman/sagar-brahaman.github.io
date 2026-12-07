@@ -5,7 +5,7 @@
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import { Input, InputGroup } from '@/components/ui'
+import { Input, InputGroup } from '@palmui/vue-forms'
 const domain = shallowRef('example.com')
 </script>
 

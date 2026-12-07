@@ -5,7 +5,8 @@
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import { Button, Popover, Switch } from '@/components/ui'
+import { Button, Switch } from '@palmui/vue-primitives'
+import { Popover } from '@palmui/vue-popover'
 
 const compact = shallowRef(false)
 </script>

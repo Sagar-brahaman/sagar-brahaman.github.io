@@ -19,7 +19,7 @@ const example = computed(() => [
   '<script setup lang="ts">',
   "import { ref } from 'vue'",
   "import { Button } from '@palmui/vue-primitives'",
-  "import { Field, Input } from '@/components/ui'",
+  "import { Field, Input } from '@palmui/vue-forms'",
   '',
   "const name = ref('')",
   '</' + 'script>',
@@ -87,8 +87,8 @@ npm run dev</code></pre>
         </section>
         <section id="docs-api">
           <h2>{{ t('API компонентов') }}</h2>
-          <p>Пакеты <code>@palmui/tokens</code>, <code>@palmui/styles</code>, <code>@palmui/modal</code>, <code>@palmui/vue-modal</code> и <code>@palmui/vue-primitives</code> подключаются из независимых репозиториев. Avatar, AvatarGroup, Badge, Progress, Spinner, Button, IconButton, Breadcrumb, Checkbox, Radio и Switch используют @palmui/vue-primitives; остальные неперенесённые компоненты временно используют исходные реализации галереи.</p>
-          <p><a href="https://github.com/palmui/vue/tree/main/packages/modal">Vue Modal API</a> · <a href="https://github.com/palmui/modal">Vanilla Modal API</a> · <a href="?renderer=vanilla#overlays">Vanilla JS Modal</a> · <a href="https://github.com/palmui/vue/tree/main/packages/primitives">Vue Primitives API</a></p>
+          <p>Пакеты <code>@palmui/tokens</code>, <code>@palmui/styles</code>, <code>@palmui/modal</code>, <code>@palmui/vue-modal</code> и <code>@palmui/vue-primitives</code> подключаются из независимых репозиториев. Avatar, AvatarGroup, Badge, Progress, Spinner, Button, IconButton, Breadcrumb, Checkbox, Radio и Switch используют @palmui/vue-primitives; Field, Input, InputGroup, NumberInput и CurrencyInput поставляются из @palmui/vue-forms; Popover, DropdownMenu и Tooltip — из @palmui/vue-popover; Select — из @palmui/vue-select. Остальные неперенесённые компоненты временно используют исходные реализации галереи.</p>
+          <p><a href="https://github.com/palmui/vue/tree/main/packages/modal">Vue Modal API</a> · <a href="https://github.com/palmui/modal">Vanilla Modal API</a> · <a href="?renderer=vanilla#overlays">Vanilla JS Modal</a> · <a href="https://github.com/palmui/vue/tree/main/packages/primitives">Vue Primitives API</a> · <a href="https://github.com/palmui/vue/tree/main/packages/forms">Vue Forms API</a> · <a href="https://github.com/palmui/vue/tree/main/packages/popover">Vue Popover API</a> · <a href="https://github.com/palmui/vue/tree/main/packages/select">Vue Select API</a></p>
           <ul><li v-for="name in componentDocs" :key="name"><a :href="'/docs/components/' + name" target="_blank" rel="noopener">{{ name.replace(/\.md$/, '') }}</a> · <a :href="'https://github.com/palmui/palmui.github.io/blob/main/docs/components/' + name" target="_blank" rel="noopener">GitHub</a></li></ul>
         </section>
       </article>

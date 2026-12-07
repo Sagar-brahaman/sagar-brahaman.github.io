@@ -1,5 +1,7 @@
 # Optional Input mask
 
+Import `Input` from `@palmui/vue-forms`.
+
 `Input` keeps ordinary text input behavior when `mask` is omitted or empty. The optional adapter uses IMask 7.6.1 for pattern editing, caret movement, paste, undo and cleanup. It attaches only while a pattern is supplied; plain inputs retain native Vue `v-model`/IME behavior.
 
 ```vue

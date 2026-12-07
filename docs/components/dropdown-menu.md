@@ -12,7 +12,7 @@
 <script setup lang="ts">
 import { useTemplateRef } from 'vue'
 import { IconPencil } from '@tabler/icons-vue'
-import { DropdownMenu, vDropdownMenu, type DropdownMenuControls, type DropdownMenuGroup } from '@/components/ui'
+import { DropdownMenu, vDropdownMenu, type DropdownMenuControls, type DropdownMenuGroup } from '@palmui/vue-popover'
 
 const menu = useTemplateRef<DropdownMenuControls>('menu')
 const groups: DropdownMenuGroup[] = [

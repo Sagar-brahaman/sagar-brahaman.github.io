@@ -1,11 +1,11 @@
 # NumberInput
 
-Числовое поле на Composition API и TypeScript. Подключается из `src/components/ui`; подписи, подсказки и ошибки задаются через `Field`.
+Числовое поле на Composition API и TypeScript. Подключается из `@palmui/vue-forms`; подписи, подсказки и ошибки задаются через `Field`.
 
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import { Field, NumberInput } from './components/ui'
+import { Field, NumberInput } from '@palmui/vue-forms'
 
 const quantity = shallowRef<number | null | undefined>(2)
 </script>

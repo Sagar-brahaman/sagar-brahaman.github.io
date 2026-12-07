@@ -1,11 +1,11 @@
 # Select
 
-Select перенесён из [Shelamkoff/blog](https://github.com/Shelamkoff/blog/tree/798e2f18cbdf4b01eb2aafd9225717e07918e59f/frontend/src/components/select) и адаптирован для Palm UI. Composition API, TypeScript, Vue 3.5+, без дополнительных зависимостей для поведения. Иконки — `@tabler/icons-vue`. Стили находятся в `design-tokens/styles/select.css`, цветовые роли — в канонических токенах `select.*`.
+Select перенесён из [Shelamkoff/blog](https://github.com/Shelamkoff/blog/tree/798e2f18cbdf4b01eb2aafd9225717e07918e59f/frontend/src/components/select) и адаптирован для Palm UI. Composition API, TypeScript, Vue 3.5+, без дополнительных зависимостей для поведения. Иконки — `@tabler/icons-vue`. Стили экспортируются из `@palmui/select/select.css`, цветовые роли — в канонических токенах `select.*`.
 
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import { Select } from './components/ui'
+import { Select } from '@palmui/vue-select'
 const project = shallowRef<string | number | null>(null)
 const options = [{ value: 'kit', label: 'Palm UI' }, { value: 'site', label: 'Сайт' }]
 </script>
@@ -71,7 +71,7 @@ const options = [{ value: 'kit', label: 'Palm UI' }, { value: 'site', label: 'С
 ## Асинхронный источник и пагинация
 
 ```ts
-import type { AsyncResult, SelectLoadContext } from './components/ui'
+import type { AsyncResult, SelectLoadContext } from '@palmui/vue-select'
 type Person = { value: number; label: string }
 
 async function loadPeople(query: string, cursor: string | null = null, context?: SelectLoadContext): Promise<AsyncResult<Person>> {

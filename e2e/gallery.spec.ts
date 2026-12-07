@@ -162,3 +162,16 @@ test('provided Palm UI mark retains its cutouts, theme contrast and aspect ratio
   await expect(sidebar).toBeAttached()
   expect(await sidebar.evaluate(el => getComputedStyle(el).maskImage)).not.toBe('none')
 })
+
+test('form, select and popup playgrounds generate independent package imports', async ({ page }) => {
+  for (const [id, name] of [
+    ['fields', 'forms'], ['input-group', 'forms'], ['numbers', 'forms'],
+    ['select', 'select'], ['popover', 'popover'], ['dropdown-menu', 'popover'], ['tooltip', 'popover'],
+  ]) {
+    await page.goto('/#' + id)
+    await expect(page.locator('.sidebar-link[aria-current="location"]')).toHaveAttribute('href', '#' + id)
+    await expect(page.locator('.preview-example > *').first()).toBeAttached()
+    await page.getByRole('tab', { name: 'Код', exact: true }).click()
+    await expect(page.locator('.playground-code')).toContainText('@palmui/vue-' + name)
+  }
+})

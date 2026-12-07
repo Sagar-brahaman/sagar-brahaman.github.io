@@ -1,11 +1,11 @@
 # CurrencyInput / CurrencyInput
 
-A localized monetary amount with a separate currency sign and a `number | null` model. Uses the common field/group tokens, all six appearances, sizes, density, radius and Midnight/Graphite themes. Import canonical `dist/palm.css`, `styles/components.css`, `styles/forms.css` and `styles/currency-input.css` once.
+A localized monetary amount with a separate currency sign and a `number | null` model. Uses the common field/group tokens, all six appearances, sizes, density, radius and Midnight/Graphite themes. Import `@palmui/tokens/palm.css`, `@palmui/styles/index.css`, `@palmui/forms/forms.css` and `@palmui/forms/currency-input.css` once.
 
 ```vue
 <script setup lang="ts">
 import { shallowRef } from 'vue'
-import { CurrencyInput } from './components/ui'
+import { CurrencyInput } from '@palmui/vue-forms'
 const amount = shallowRef<number | null>(1250.5)
 </script>
 <template>

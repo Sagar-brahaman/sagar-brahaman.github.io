@@ -1,5 +1,7 @@
 # Select: альтернативный вид
 
+Компонент экспортируется из `@palmui/vue-select`; основные и альтернативные стили — из `@palmui/select/select.css` и `@palmui/select/alternative-select.css`.
+
 `variant="alternative"` задаёт компактное оформление единого `Select`. Отдельного компонента и отдельного движка нет: оба вида используют `useSelect`, `useSelectData`, `useSelectScroll`, `useSelectVirtual`, `useSelectPopup` и общие слоты. Зависимость Reka UI удалена.
 
 ```vue

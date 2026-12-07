@@ -6,7 +6,7 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue'
 import { IconSearch, IconX } from '@tabler/icons-vue'
-import { Field, Input } from '@/components/ui'
+import { Field, Input } from '@palmui/vue-forms'
 const query = shallowRef('')
 </script>
 
