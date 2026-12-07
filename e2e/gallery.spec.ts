@@ -102,3 +102,36 @@ test('shared progress styles preserve visible indeterminate state in reduced mot
   await expect(part).toBeVisible()
   expect(await part.evaluate(el => getComputedStyle(el).animationName)).toBe('none')
 })
+
+test('button and breadcrumb playgrounds use independent package imports and preserve effects', async ({ page }) => {
+  for (const [id, selector] of [
+    ['buttons', '.palm-ui-button'],
+    ['icon-buttons', '.palm-ui-button--icon'],
+    ['breadcrumb', '.palm-ui-breadcrumb'],
+  ]) {
+    await page.goto('/#' + id)
+    await expect(page.locator('.sidebar-link[aria-current="location"]')).toHaveAttribute('href', '#' + id)
+    await expect(page.locator('.preview-example ' + selector).first()).toBeVisible()
+    await page.getByRole('tab', { name: 'Код', exact: true }).click()
+    await expect(page.locator('.playground-code')).toContainText('@palmui/vue-primitives')
+    await expect(page.locator('.playground-code')).not.toContainText('@/components/ui')
+  }
+  await page.goto('/?effect=fill-right#buttons')
+  const button = page.locator('.preview-example button[data-effect="fill-right"]').first()
+  await expect(button).toBeVisible()
+  expect(await button.evaluate(el => getComputedStyle(el, '::before').content)).not.toBe('none')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  expect(await button.evaluate(el => getComputedStyle(el, '::before').transitionDuration)).toBe('0s')
+})
+
+test('breadcrumb disclosure still closes on Escape and restores focus', async ({ page }) => {
+  await page.goto('/?variant=dropdown#breadcrumb')
+  const disclosure = page.locator('.preview-example .palm-ui-breadcrumb-disclosure')
+  const trigger = disclosure.locator('summary')
+  await trigger.click()
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+  await disclosure.locator('ul a').first().focus()
+  await page.keyboard.press('Escape')
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+  await expect(trigger).toBeFocused()
+})

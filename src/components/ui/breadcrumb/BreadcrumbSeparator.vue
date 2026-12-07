@@ -1,5 +1,4 @@
-<script setup lang="ts">
-import { IconChevronRight } from '@tabler/icons-vue'
-defineSlots<{ default?(): unknown }>()
+<script lang="ts">
+import { BreadcrumbSeparator } from '@palmui/vue-primitives'
+export default BreadcrumbSeparator
 </script>
-<template><li class="palm-ui-breadcrumb-separator" role="presentation" aria-hidden="true"><slot><IconChevronRight :size="16" /></slot></li></template>

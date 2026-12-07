@@ -1,6 +1,4 @@
-<script setup lang="ts">
-import type { BreadcrumbProps } from './types'
-const { label = 'Хлебные крошки' } = defineProps<BreadcrumbProps>()
-defineSlots<{ default(): unknown }>()
+<script lang="ts">
+import { Breadcrumb } from '@palmui/vue-primitives'
+export default Breadcrumb
 </script>
-<template><nav class="palm-ui-breadcrumb" :aria-label="label" dir="ltr"><slot /></nav></template>

@@ -22,5 +22,7 @@ The comment subscription button adapts the control from [PostCommentsSection.vue
 
 ## Button motion references
 
+Button motion CSS is now supplied by [`@palmui/styles`](https://github.com/palmui/styles); upstream notices and the Colorion MIT license are retained there. The gallery no longer contains a copy of the effect rules.
+
 The presets numbered 01–06, 13–15, 40, 58–60, and 63 follow [Colorion Animated Buttons](https://github.com/ckissi/colorion-animated-buttons) (MIT). The Phenomenon preset follows the [Phenomenon Studio](https://phenomenonstudio.com/) hero CTA. The Volt preset follows the storefront's header actions, which are based on [Codrops Sacnite](https://tympanus.net/Development/ButtonStylesInspiration/).
 

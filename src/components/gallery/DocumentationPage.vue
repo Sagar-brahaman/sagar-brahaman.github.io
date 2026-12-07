@@ -18,7 +18,8 @@ const sections = [
 const example = computed(() => [
   '<script setup lang="ts">',
   "import { ref } from 'vue'",
-  "import { Button, Field, Input } from '@/components/ui'",
+  "import { Button } from '@palmui/vue-primitives'",
+  "import { Field, Input } from '@/components/ui'",
   '',
   "const name = ref('')",
   '</' + 'script>',
@@ -86,7 +87,7 @@ npm run dev</code></pre>
         </section>
         <section id="docs-api">
           <h2>{{ t('API компонентов') }}</h2>
-          <p>Пакеты <code>@palmui/tokens</code>, <code>@palmui/styles</code>, <code>@palmui/modal</code>, <code>@palmui/vue-modal</code> и <code>@palmui/vue-primitives</code> подключаются из независимых репозиториев. Avatar, AvatarGroup, Badge, Progress и Spinner используют @palmui/vue-primitives; остальные неперенесённые компоненты временно используют исходные реализации галереи.</p>
+          <p>Пакеты <code>@palmui/tokens</code>, <code>@palmui/styles</code>, <code>@palmui/modal</code>, <code>@palmui/vue-modal</code> и <code>@palmui/vue-primitives</code> подключаются из независимых репозиториев. Avatar, AvatarGroup, Badge, Progress, Spinner, Button, IconButton и Breadcrumb используют @palmui/vue-primitives; остальные неперенесённые компоненты временно используют исходные реализации галереи.</p>
           <p><a href="https://github.com/palmui/vue/tree/main/packages/modal">Vue Modal API</a> · <a href="https://github.com/palmui/modal">Vanilla Modal API</a> · <a href="?renderer=vanilla#overlays">Vanilla JS Modal</a> · <a href="https://github.com/palmui/vue/tree/main/packages/primitives">Vue Primitives API</a></p>
           <ul><li v-for="name in componentDocs" :key="name"><a :href="'/docs/components/' + name" target="_blank" rel="noopener">{{ name.replace(/\.md$/, '') }}</a> · <a :href="'https://github.com/palmui/palmui.github.io/blob/main/docs/components/' + name" target="_blank" rel="noopener">GitHub</a></li></ul>
         </section>

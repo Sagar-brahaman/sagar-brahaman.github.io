@@ -1,3 +1,1 @@
-import type { Component } from 'vue'
-export interface BreadcrumbProps { label?: string }
-export interface BreadcrumbLinkProps { href?: string; as?: 'a' | Component }
+export type { BreadcrumbProps, BreadcrumbLinkProps } from '@palmui/vue-primitives'

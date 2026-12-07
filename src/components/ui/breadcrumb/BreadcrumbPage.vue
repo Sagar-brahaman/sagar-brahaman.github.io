@@ -1,2 +1,4 @@
-<script setup lang="ts">defineSlots<{ default(): unknown }>()</script>
-<template><span class="palm-ui-breadcrumb-page" aria-current="page"><slot /></span></template>
+<script lang="ts">
+import { BreadcrumbPage } from '@palmui/vue-primitives'
+export default BreadcrumbPage
+</script>

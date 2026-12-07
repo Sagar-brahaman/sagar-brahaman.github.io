@@ -1,13 +1,13 @@
 # Breadcrumb
 
-Составные крошки по [референсу](https://ui.shadcn.com/docs/components/base/breadcrumb), на Vue 3 / TypeScript. Компоненты экспортируются из `src/components/ui`; направление LTR, API переключения RTL нет.
+Составные крошки по [референсу](https://ui.shadcn.com/docs/components/base/breadcrumb), на Vue 3 / TypeScript. Компоненты экспортируются из `@palmui/vue-primitives`; направление LTR, API переключения RTL нет.
 
 ```vue
 <script setup lang="ts">
 import {
   Breadcrumb, BreadcrumbList, BreadcrumbItem,
   BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator,
-} from '@/components/ui'
+} from '@palmui/vue-primitives'
 </script>
 
 <template>
@@ -31,4 +31,4 @@ import {
 
 `BreadcrumbEllipsis` — декоративное многоточие для свёрнутой части пути. Оно не создаёт кнопку или меню. Для раскрываемого пути оберните его в кнопку/summary с доступным именем и управлением меню. Демо `#breadcrumb` показывает обычный, свёрнутый путь и native-details меню с Escape, возвратом фокуса и закрытием снаружи. Класс `palm-ui-breadcrumb-disclosure` стилизует такой рецепт.
 
-Цвета, интервалы и шрифт задаются алиасами `--palm-breadcrumb-*` в каноническом `styles/components.css`; сначала подключите `dist/palm.css`. Пункты переносятся на новую строку, длинные слова не расширяют страницу. Поддерживаются forced colors, reduced motion и нативные клавиатурные переходы по ссылкам.
+Цвета, интервалы и шрифт задаются алиасами `--palm-breadcrumb-*` в каноническом `@palmui/styles/breadcrumb.css`; сначала подключите `@palmui/tokens/palm.css`. Пункты переносятся на новую строку, длинные слова не расширяют страницу. Поддерживаются forced colors, reduced motion и нативные клавиатурные переходы по ссылкам.

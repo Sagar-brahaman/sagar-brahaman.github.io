@@ -1,9 +1,11 @@
 # Button и IconButton
 
+Компоненты поставляются из `@palmui/vue-primitives`. Подключите `@palmui/tokens/palm.css` и `@palmui/styles/index.css` либо модули `tones.css`, `button.css`, `button-effects.css` в указанном порядке.
+
 ```vue
 <script setup lang="ts">
 import { IconPlus, IconArrowRight, IconX } from '@tabler/icons-vue'
-import { Button, IconButton } from '@/components/ui'
+import { Button, IconButton } from '@palmui/vue-primitives'
 </script>
 
 <template>
@@ -20,7 +22,7 @@ import { Button, IconButton } from '@/components/ui'
 
 `IconButton` — отдельный публичный компонент на базе `Button`. Обязательный непустой `label` задаёт `aria-label`; основной слот содержит только изображение или иконку. Размеры `sm`, `md`, `lg` делают кнопку квадратной и учитывают плотность. По умолчанию используется `variant="ghost"`. Компонент поддерживает те же `variant`, `tone`, `size`, `type`, `disabled` и `loading`, что и обычная кнопка. `tone`, если задан, имеет тот же приоритет над variant, что у `Button`.
 
-При загрузке содержимое остаётся в DOM и сохраняет занимаемое место и доступное название, но визуально заменяется центральным индикатором. Кнопка получает `disabled` и `aria-busy`. Геометрия не меняется при неизменном содержимом слотов. Reduced motion отключает вращение. Оба компонента передают нативные атрибуты/события кнопке и предоставляют `focus(options?)`, `blur()` и exposed `button`.
+При загрузке содержимое остаётся в DOM и сохраняет занимаемое место и доступное название, но визуально заменяется центральным индикатором. Кнопка получает `disabled` и `aria-busy`. Геометрия не меняется при неизменном содержимом слотов. Reduced motion отключает вращение. `aria-disabled="true"` сохраняет клавиатурный фокус, но блокирует активацию и действие формы. Оба компонента передают нативные атрибуты/события кнопке и предоставляют `focus(options?)`, `blur()` и exposed `button`.
 
 В песочнице обычные кнопки показывают оба слота через настройку `icon=both`, а `IconButton` имеет самостоятельный пункт меню с применимыми параметрами. Для иконок в примерах используется Tabler Icons.
 
