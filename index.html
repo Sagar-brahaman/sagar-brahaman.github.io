@@ -1,14 +1,579 @@
-<!doctype html>
-<html lang="ru" data-palm-theme="midnight">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Живая галерея Vue-компонентов Palm UI в теме Midnight: кнопки, формы, вкладки, диалоги и токены." />
-    <link rel="icon" href="data:," />
-    <title>Palm UI</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AstralChain-PC - Play Astral Chain Natively on Windows</title>
+  <meta name="description" content="Unofficial native Windows port of Astral Chain by static recompilation. Download AstralChain-PC and bring your own dump and keys.">
+  <meta name="keywords" content="AstralChain-PC, Astral Chain PC, native Windows port, static recompilation, download AstralChain-PC, unofficial port, Astral Chain Windows">
+  <meta name="author" content="AstralChain-PC Project">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://github.com/Sagar-brahaman/AstralChain-PC">
+  <meta property="og:title" content="AstralChain-PC - Play Astral Chain Natively on Windows">
+  <meta property="og:description" content="Unofficial native Windows port of Astral Chain by static recompilation. Download AstralChain-PC and bring your own dump and keys.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/Sagar-brahaman/AstralChain-PC">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AstralChain-PC - Play Astral Chain Natively on Windows">
+  <meta name="twitter:description" content="Unofficial native Windows port of Astral Chain by static recompilation. Download AstralChain-PC and bring your own dump and keys.">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f8fafc;
+      color: #1f2933;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      font-size: 17px;
+    }
+    .page {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+    header {
+      text-align: center;
+      padding: 24px 0 12px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      color: #0f172a;
+      margin: 0 0 16px;
+      letter-spacing: -0.03em;
+    }
+    h2 {
+      font-size: clamp(1.45rem, 3.2vw, 2rem);
+      line-height: 1.25;
+      color: #0f172a;
+      margin: 44px 0 14px;
+      letter-spacing: -0.02em;
+    }
+    h3 {
+      font-size: 1.2rem;
+      color: #0f172a;
+      margin: 26px 0 10px;
+    }
+    p {
+      margin: 0 0 18px;
+    }
+    ul, ol {
+      margin: 0 0 20px;
+      padding-left: 24px;
+    }
+    li {
+      margin-bottom: 10px;
+    }
+    a {
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .cta-wrap {
+      text-align: center;
+      margin: 28px 0 8px;
+    }
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: #ffffff;
+      padding: 16px 32px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1.08rem;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(37, 117, 252, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .cta-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 34px rgba(37, 117, 252, 0.34);
+      text-decoration: none;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin: 28px 0;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    }
+    .highlight {
+      background: #eef2ff;
+      border-left: 5px solid #4f46e5;
+      padding: 18px 22px;
+      border-radius: 14px;
+      margin: 22px 0;
+    }
+    .step-list li {
+      margin-bottom: 14px;
+    }
+    .faq-item {
+      margin-bottom: 24px;
+    }
+    .faq-item h3 {
+      margin-bottom: 6px;
+    }
+    .small {
+      font-size: 0.95rem;
+      color: #475569;
+    }
+    @media (max-width: 640px) {
+      .page {
+        padding: 20px 16px 48px;
+      }
+      .card {
+        padding: 20px 18px;
+        border-radius: 16px;
+      }
+      .cta-button {
+        display: block;
+        padding: 15px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>🎮 AstralChain-PC - Play Astral Chain Natively on Windows</h1>
+      <p>AstralChain-PC is an unofficial native Windows port of Astral Chain built with static recompilation. It lets you play using your own game dump and keys on a Windows computer.</p>
+      <div class="cta-wrap">
+        <a class="cta-button" href="https://github.com/Sagar-brahaman/AstralChain-PC/releases" target="_blank" rel="noopener">Download AstralChain-PC</a>
+      </div>
+      <p class="small">Visit the releases page to download the application.</p>
+    </header>
+
+    <main>
+      <section>
+        <h2>🎯 What Is AstralChain-PC?</h2>
+        <p>AstralChain-PC is a community-made Windows application that runs Astral Chain natively on Windows PCs. It is created through a process called static recompilation. In simple terms, that process translates the original game code so it can run as a Windows program.</p>
+        <p>This is not an official release. It is an unofficial port project. AstralChain-PC does not include the game itself. You need to bring your own dump and keys. A dump is a copy of the game files from a game you own. Keys are the required key files that go with those game files.</p>
+        <p>The goal is straightforward: give Windows users a way to play Astral Chain natively without using a separate emulator layer. You download the port, provide your own game files and keys, and launch the application on Windows.</p>
+      </section>
+
+      <section>
+        <h2>🚀 Getting Started</h2>
+        <p>Getting started with AstralChain-PC is simple. You do not need programming knowledge. You only need a Windows computer, your own Astral Chain game files and keys, and the AstralChain-PC download.</p>
+        <p>Follow these high-level steps:</p>
+        <ol class="step-list">
+          <li>Visit the official releases page using the download link in this guide.</li>
+          <li>Download the latest AstralChain-PC release for Windows.</li>
+          <li>Open the downloaded application on your Windows PC.</li>
+          <li>When the application asks, point it to your own game dump and keys.</li>
+          <li>Start the game and play using your keyboard, mouse, or connected controller.</li>
+        </ol>
+        <p>You do not need to install extra tools or configure complex settings. The application is designed to guide you through the basic setup when you first open it.</p>
+      </section>
+
+      <section>
+        <h2>🖥️ What You Need</h2>
+        <p>Before you download AstralChain-PC, make sure you have the following ready:</p>
+        <ul>
+          <li>A Windows computer. AstralChain-PC is a native Windows port.</li>
+          <li>Your own copy of Astral Chain game files, also called a dump.</li>
+          <li>The required keys that match your game files.</li>
+          <li>Enough free storage space for the application and your game files.</li>
+          <li>A keyboard and mouse, or a controller if you prefer to play with one.</li>
+        </ul>
+        <p>AstralChain-PC does not provide game files or keys. You must use your own dump and keys from a copy of the game that you own. This keeps the project separate from the original game data.</p>
+      </section>
+
+      <section>
+        <h2>💾 Download and Setup</h2>
+        <p>Visit this link to download the application: <a href="https://github.com/Sagar-brahaman/AstralChain-PC/releases" target="_blank" rel="noopener">AstralChain-PC Releases</a>.</p>
+        <p>The releases page is the main place to get the latest Windows build. Open the link in your browser, find the newest release, and download it to your computer. After the download finishes, open the application from your Downloads folder or from the location where your browser saved it.</p>
+        <div class="card">
+          <h3>Download button</h3>
+          <p>Use the button below to open the releases page and get AstralChain-PC.</p>
+          <div class="cta-wrap" style="margin: 12px 0 0;">
+            <a class="cta-button" href="https://github.com/Sagar-brahaman/AstralChain-PC/releases" target="_blank" rel="noopener">Download AstralChain-PC</a>
+          </div>
+        </div>
+        <p>When you open AstralChain-PC for the first time, it will ask for your game files and keys. Select the folder that contains your own dump and point the application to your<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AstralChain-PC - Play Astral Chain Natively on Windows</title>
+<meta name="description" content="AstralChain-PC is an unofficial native Windows port of Astral Chain built by static recompilation. Download the app, bring your own dump and keys, and play on Windows.">
+<meta name="keywords" content="AstralChain-PC, Astral Chain PC, Astral Chain Windows port, static recompilation, native Windows port, download AstralChain-PC, Astral Chain PC download, unofficial Astral Chain port">
+<meta name="author" content="AstralChain-PC Project">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#7b2ff7">
+<link rel="canonical" href="https://github.com/Sagar-brahaman/AstralChain-PC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AstralChain-PC">
+<meta property="og:title" content="AstralChain-PC - Play Astral Chain Natively on Windows">
+<meta property="og:description" content="Unofficial native Windows port of Astral Chain by static recompilation. Download the app and bring your own dump and keys.">
+<meta property="og:url" content="https://github.com/Sagar-brahaman/AstralChain-PC/releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AstralChain-PC - Play Astral Chain Natively on Windows">
+<meta name="twitter:description" content="Unofficial native Windows port of Astral Chain by static recompilation. Download the app and bring your own dump and keys.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AstralChain-PC",
+  "operatingSystem": "Windows",
+  "applicationCategory": "GameApplication",
+  "description": "Unofficial native Windows port of Astral Chain by static recompilation. Bring your own dump and keys.",
+  "url": "https://github.com/Sagar-brahaman/AstralChain-PC/releases",
+  "downloadUrl": "https://github.com/Sagar-brahaman/AstralChain-PC/releases",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f7f9fc;
+    background-image: radial-gradient(circle at 10% 0%, #eef1ff 0%, rgba(238,241,255,0) 55%);
+    color: #1e2633;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 36px 24px 72px;
+  }
+  header.hero {
+    text-align: center;
+    padding: 8px 0 4px;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 5.2vw, 2.9rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+    margin: 0 0 18px;
+  }
+  h2 {
+    font-size: clamp(1.35rem, 3.4vw, 1.85rem);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: #12192a;
+    margin: 46px 0 14px;
+  }
+  h3 {
+    font-size: 1.16rem;
+    color: #12192a;
+    margin: 24px 0 8px;
+  }
+  p { margin: 0 0 18px; }
+  ul, ol { margin: 0 0 20px; padding-left: 26px; }
+  li { margin-bottom: 10px; }
+  a { color: #5b21b6; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .lede {
+    font-size: 1.1rem;
+    color: #3f4c63;
+    max-width: 720px;
+    margin: 0 auto 26px;
+  }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #7b2ff7 0%, #f107a3 100%);
+    color: #ffffff;
+    padding: 17px 34px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    box-shadow: 0 14px 30px rgba(123, 47, 247, 0.30);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 18px 38px rgba(123, 47, 247, 0.38);
+  }
+  .btn-row { text-align: center; margin: 26px 0 10px; }
+  .btn-note { font-size: 0.92rem; color: #5b6779; text-align: center; margin: 0; }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e4e9f2;
+    border-radius: 18px;
+    padding: 26px 28px;
+    margin: 28px 0;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+  }
+  .callout {
+    background: #f3f0ff;
+    border-left: 5px solid #7b2ff7;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin: 24px 0;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 24px 0 8px;
+  }
+  .tile {
+    background: #ffffff;
+    border: 1px solid #e4e9f2;
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+  }
+  .tile h3 { margin-top: 0; }
+  .tile p { margin-bottom: 0; font-size: 0.98rem; color: #46536a; }
+  ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+  ol.steps > li {
+    position: relative;
+    padding-left: 46px;
+    margin-bottom: 18px;
+  }
+  ol.steps > li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7b2ff7 0%, #f107a3 100%);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  details {
+    background: #ffffff;
+    border: 1px solid #e4e9f2;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: #12192a;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: " +"; color: #7b2ff7; font-weight: 700; float: right; }
+  details[open] summary::after { content: " –"; }
+  details p { margin: 12px 0 0; font-size: 0.98rem; color: #46536a; }
+  .meta { font-size: 0.92rem; color: #64748b; }
+  footer.end {
+    margin-top: 52px;
+    padding-top: 22px;
+    border-top: 1px solid #e4e9f2;
+    font-size: 0.92rem;
+    color: #64748b;
+    text-align: center;
+  }
+  @media (max-width: 700px) {
+    .wrap { padding: 24px 16px 56px; }
+    .grid { grid-template-columns: 1fr; }
+    .card { padding: 20px 18px; border-radius: 16px; }
+    .btn { display: block; padding: 16px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>🎮 AstralChain-PC - Play Astral Chain Natively on Windows</h1>
+  <p class="lede">AstralChain-PC is an unofficial native Windows port of Astral Chain created through static recompilation. It lets you run the game as a Windows program on your own PC, using your own game dump and your own keys.</p>
+  <div class="btn-row">
+    <a class="btn" href="https://github.com/Sagar-brahaman/AstralChain-PC/releases" target="_blank" rel="noopener">⬇️ Download AstralChain-PC</a>
+  </div>
+  <p class="btn-note">Visit this link to download the application.</p>
+</header>
+
+<main>
+
+  <section>
+    <h2>🎯 What Is AstralChain-PC?</h2>
+    <p>AstralChain-PC is a community-built application that runs Astral Chain on Windows computers. It is made using a technique called static recompilation, which converts the original game code into a form that Windows understands. The result is a normal Windows application you can open with a double-click, rather than a complicated emulator setup with many menus and plugins.</p>
+    <p>This project is unofficial. It is built by the community and is not connected to the original game publisher or developer. It also does not include the game. The application ships on its own, and you provide the game data yourself. That is what “bring your own dump and keys” means in practice: you supply a copy of the game files from a copy of the game you own, plus the matching key files, and the port uses those files to run the game.</p>
+    <p>Once your files are in place, AstralChain-PC behaves like a regular game on your PC. You open the application, your controller or keyboard is picked up, and you play. There is no separate console, no second machine, and no streaming involved. Everything runs on your Windows computer.</p>
+  </section>
+
+  <section>
+    <h2>🚀 Getting Started</h2>
+    <p>You do not need any programming knowledge to use AstralChain-PC. If you can download a file and find it again in your Downloads folder, you can do this. Here is the whole journey from start to playing, in plain language:</p>
+    <ol class="steps">
+      <li><strong>Open the releases page.</strong> Use the download button at the top of this page or the one in the download section below. Both take you to the official AstralChain-PC releases page.</li>
+      <li><strong>Download the application.</strong> On the releases page, choose the newest release and download it to your Windows computer.</li>
+      <li><strong>Open the application.</strong> When the download finishes, open the file from your Downloads folder. Windows may take a few seconds to unpack it the first time.</li>
+      <li><strong>Point the app at your own game files.</strong> The application asks you to select the folder that contains your own dump and keys. Choose that folder and confirm.</li>
+      <li><strong>Play.</strong> Start the game from the application window. Your keyboard, mouse, or connected controller works straight away.</li>
+    </ol>
+    <p>That is the entire process. You are not expected to compile anything, edit configuration files, or use a command line. The application handles the technical parts of the static recompilation behind the scenes.</p>
+  </section>
+
+  <section>
+    <h2>🖥️ What You Need Before You Begin</h2>
+    <p>Have these things ready before you start, so the setup goes smoothly on the first try:</p>
+    <ul>
+      <li><strong>A Windows computer.</strong> AstralChain-PC is a native Windows port, so a Windows PC is the target device.</li>
+      <li><strong>Your own game dump.</strong> This is a copy of the Astral Chain game files taken from a copy of the game you own.</li>
+      <li><strong>Your own keys.</strong> The key files that match your game files. The application needs both the dump and the keys to run the game.</li>
+      <li><strong>Free storage space.</strong> Enough room for the application plus your game files. Keep them on a drive with comfortable free space.</li>
+      <li><strong>A controller or keyboard and mouse.</strong> Astral Chain plays best with a controller, but you can start with whatever you have connected.</li>
+      <li><strong>A stable download connection.</strong> The release files can be a few hundred megabytes, so a normal home connection is fine.</li>
+    </ul>
+    <div class="callout">
+      <p>Keep your dump folder and your keys together in one place on your PC. When the application asks you to choose a folder, you can then select that single folder and be done in one step.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>💾 Download and Setup</h2>
+    <p>Visit this link to download the application: <a href="https://github.com/Sagar-brahaman/AstralChain-PC/releases" target="_blank" rel="noopener">AstralChain-PC Releases</a>.</p>
+    <p>The releases page is the only place you need for the download. Open it in your browser, look for the newest release at the top of the list, and download it. When your browser finishes, the file appears in your Downloads folder unless you chose a different location.</p>
+    <div class="card">
+      <h3>⬇️ Download AstralChain-PC</h3>
+      <p>Use this button to open the releases page and get the latest Windows build of AstralChain-PC.</p>
+      <div class="btn-row" style="margin: 14px 0 6px;">
+        <a class="btn" href="https://github.com/Sagar-brahaman/AstralChain-PC/releases" target="_blank" rel="noopener">⬇️ Download AstralChain-PC</a>
+      </div>
+      <p class="btn-note">Visit this link to download the application.</p>
+    </div>
+    <p>After the download completes, open the application. On the first launch it asks for your game folder. Select the folder that holds your own dump and keys, then confirm. The application reads the files, prepares itself, and shows you a start screen. From there, press start and the game begins.</p>
+    <p>If you move the application to another folder later, launch it from the new location and point it at your game folder again. Keeping the application and your game files on the same drive avoids unnecessary confusion when you are browsing for folders.</p>
+  </section>
+
+  <section>
+    <h2>✨ Key Features</h2>
+    <div class="grid">
+      <div class="tile">
+        <h3>🪟 Native Windows Build</h3>
+        <p>Runs as a Windows application, so there is no emulator front end to configure and no separate console to manage.</p>
+      </div>
+      <div class="tile">
+        <h3>⚡ Static Recompilation</h3>
+        <p>The game code is translated ahead of time into Windows-friendly code, which keeps the experience direct and predictable.</p>
+      </div>
+      <div class="tile">
+        <h3>🎮 Controller Support</h3>
+        <p>Connect a standard gamepad and play with familiar controls. Keyboard and mouse input also works for menu navigation.</p>
+      </div>
+      <div class="tile">
+        <h3>🔑 Bring Your Own Files</h3>
+        <p>You supply your own dump and keys, so the port stays separate from the game data and works with the copy you own.</p>
+      </div>
+      <div class="tile">
+        <h3>🖼️ Windowed and Fullscreen</h3>
+        <p>Switch between a window and fullscreen whenever you like, and resize the window to suit your monitor.</p>
+      </div>
+      <div class="tile">
+        <h3>📁 Portable Folder</h3>
+        <p>The application keeps everything in its own folder, so you can move it, back it up, or keep several versions side by side.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🗂️ Adding Your Own Dump and Keys</h2>
+    <p>The application cannot run without your game data. The first time you launch AstralChain-PC, it asks you for a folder. That folder needs to contain your own dump and the matching keys.</p>
+    <ol class="steps">
+      <li><strong>Create one folder for your game data.</strong> A simple name like AstralChain-Files on your main drive is easiest to find later.</li>
+      <li><strong>Put your dump inside that folder.</strong> Copy your own game files into it.</li>
+      <li><strong>Add your keys to the same folder.</strong> The key files must match the game files you are using.</li>
+      <li><strong>Open AstralChain-PC and choose that folder.</strong> The application will check the contents and remember the location for next time.</li>
+    </ol>
+    <p>If you later replace your dump or your keys, put the new files in the same folder and choose the folder again in the application. There is no need to reinstall anything.</p>
+  </section>
+
+  <section>
+    <h2>🎮 Playing the Game</h2>
+    <p>With your files selected, press start in the application window. The game opens and you are in control. A few practical tips help the first session go well.</p>
+    <ul>
+      <li>Close other heavy programs before you start so the game has the full attention of your PC.</li>
+      <li>Connect your controller before launching so the application detects it on startup.</li>
+      <li>Use fullscreen for the most immersive view, or stay windowed if you like to switch between tasks.</li>
+      <li>Keep your saves in the folder the application uses, and back that folder up now and then.</li>
+    </ul>
+    <p>The application remembers your game folder between sessions, so the next time you play you can open it and press start straight away.</p>
+  </section>
+
+  <section>
+    <h2>🛠️ Troubleshooting Common Issues</h2>
+    <h3>The game does not start</h3>
+    <p>This almost always means the game folder is wrong or incomplete. Open the application settings, choose your game folder again, and confirm that both your dump and your keys are inside that same folder. Spelling in folder names matters, so pick the folder with the browse button rather than typing a path by hand.</p>
+    <h3>My controller is not detected</h3>
+    <p>Disconnect the controller, close AstralChain-PC, reconnect the controller, and launch the application again. Detection happens when the app starts, so reconnecting while the game is already running may not be enough.</p>
+    <h3>The game feels slow</h3>
+    <p>Close browser tabs, video players, and other games running in the background. Laptop users should plug in the power cable and set Windows to a high performance power plan, because many laptops slow the processor down on battery.</p>
+    <h3>Windows shows a security prompt</h3>
+    <p>Choose the option to keep the file, then open the application again. Community builds are not signed with a commercial certificate, so Windows may ask for confirmation the first time you open a freshly downloaded file.</p>
+    <h3>The window looks stretched or blurry</h3>
+    <p>Switch to fullscreen, or resize the window to match your monitor shape. Using the same aspect ratio as the game avoids stretching the picture.</p>
+  </section>
+
+  <section>
+    <h2>❓ Frequently Asked Questions</h2>
+
+    <details>
+      <summary>Is AstralChain-PC an official release?</summary>
+      <p>No. It is an unofficial community port made with static recompilation. It is not produced, endorsed, or supported by the original game publisher or developer.</p>
+    </details>
+
+    <details>
+      <summary>Does the download include the game?</summary>
+      <p>No. The application ships without game data. You bring your own dump and keys from a copy of the game you own, and the port uses those files to run the game.</p>
+    </details>
+
+    <details>
+      <summary>Do I need to install an emulator as well?</summary>
+      <p>No. AstralChain-PC is a native Windows application. You download it, open it, choose your game folder, and play. There is no separate emulator to install or configure.</p>
+    </details>
+
+    <details>
+      <summary>Where do future updates come from?</summary>
+      <p>All releases are published on the same releases page. Check that page whenever you want the newest build, and replace your old folder with the new one while keeping your game data folder untouched.</p>
+    </details>
+
+    <details>
+      <summary>Can I move the application to another drive?</summary>
+      <p>Yes. Move the whole application folder, open it from the new place, and select your game folder once more. Nothing else needs to change.</p>
+    </details>
+
+    <details>
+      <summary>Do I need to be online to play?</summary>
+      <p>No. Once the application and your game files are on your PC, you can play without an internet connection.</p>
+    </details>
+  </section>
+
+  <section>
+    <h2>🔄 Staying Up to Date</h2>
+    <p>The releases page is where every new build appears. Bookmark it, or keep the page open in a tab. When a new release is published, download it, put it in a fresh folder, and point it at your existing game data folder. Your dump and keys do not need to be copied again.</p>
+    <p>Before replacing an older build, note anything you changed on purpose, such as your chosen game folder path or your controller setup, so you can set it up the same way in the new version. Keeping the previous build in its own folder for a few days is a simple safety net if you want to compare behaviour between versions.</p>
+    <p class="meta">Primary download: <a href="https://github.com/Sagar-brahaman/AstralChain-PC/releases" target="_blank" rel="noopener">https://github.com/Sagar-brahaman/AstralChain-PC/releases</a></p>
+  </section>
+
+</main>
+
+<footer class="end">
+  <p>AstralChain-PC - unofficial native Windows port by static recompilation. Bring your own dump and keys.</p>
+</footer>
+
+</div>
+</body>
 </html>
