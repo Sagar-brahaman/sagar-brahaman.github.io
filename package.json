@@ -46,7 +46,15 @@
     "@palmui/popover": "^0.1.0",
     "@palmui/vue-popover": "^0.1.0",
     "@palmui/select": "^0.1.0",
-    "@palmui/vue-select": "^0.1.0"
+    "@palmui/vue-select": "^0.1.0",
+    "@palmui/navigation": "^0.1.0",
+    "@palmui/vue-navigation": "^0.1.0",
+    "@palmui/disclosure": "^0.1.0",
+    "@palmui/vue-disclosure": "^0.1.0",
+    "@palmui/choice": "^0.1.0",
+    "@palmui/vue-choice": "^0.1.0",
+    "@palmui/slider": "^0.1.0",
+    "@palmui/vue-slider": "^0.1.0"
   },
   "devDependencies": {
     "@playwright/test": "1.65.0",

@@ -16,7 +16,11 @@ const pins = {
   forms: 'dcec5fb8995853f0a94271e31d5870128dc069fb',
   popover: 'edc4caaccfd750bbefdf30e3f524235dd5b8f8d4',
   select: 'd1e07d7cb0a5d8f5833c01bc9db79b76158e3d2f',
-  vue: '4c483f255b9c1c037ec4d5059ccbe225ed5e2713',
+  navigation: '9731572ccd6e70ef78438c37a98a4860142c8a4a',
+  disclosure: '13453a9a9fd3c692008b848b1299ceae63598d40',
+  choice: 'd4cb250b068944b9ecb012a9945271de867c9161',
+  slider: 'fb765383f145c79fa262c070aa904e0266f7dfc1',
+  vue: '09afbf9f5067ea6eae1b150db5438c319731d51c',
 }
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
 const run = (command, args, cwd) => execFileSync(command, args, { cwd, stdio: 'inherit', env: { ...process.env, CI: 'true' } })
@@ -51,17 +55,28 @@ try {
   install(popover, ['core', 'tokens']); pack(popover, 'popover')
   const select = checkout('select')
   install(select, ['core', 'tokens']); pack(select, 'select')
+  const navigation = checkout('navigation')
+  install(navigation, ['core', 'tokens', 'styles']); pack(navigation, 'navigation')
+  const disclosure = checkout('disclosure')
+  install(disclosure, ['core', 'tokens', 'styles']); pack(disclosure, 'disclosure')
+  const choice = checkout('choice')
+  install(choice, ['core', 'tokens', 'styles']); pack(choice, 'choice')
+  const slider = checkout('slider')
+  install(slider, ['core', 'tokens', 'styles', 'forms']); pack(slider, 'slider')
   const vue = checkout('vue')
-  install(vue, ['core', 'tokens', 'styles', 'modal', 'forms', 'popover', 'select'])
-  run(npm, ['run', 'build', '--workspace', '@palmui/vue-core'], vue)
-  run(npm, ['run', 'build', '--workspace', '@palmui/vue-modal'], vue)
+  install(vue, ['core', 'tokens', 'styles', 'modal', 'forms', 'popover', 'select', 'navigation', 'disclosure', 'choice', 'slider'])
+  run(npm, ['run', 'build'], vue)
   pack(vue, 'vue-core', '@palmui/vue-core')
   pack(vue, 'vue-modal', '@palmui/vue-modal')
   pack(vue, 'vue-primitives', '@palmui/vue-primitives')
-  pack(vue, 'vue-forms', '@palmui/vue-forms')
   pack(vue, 'vue-popover', '@palmui/vue-popover')
   pack(vue, 'vue-select', '@palmui/vue-select')
-  install(root, ['tokens', 'styles', 'core', 'modal', 'forms', 'popover', 'select', 'vue-core', 'vue-modal', 'vue-primitives', 'vue-forms', 'vue-popover', 'vue-select'])
+  pack(vue, 'vue-forms', '@palmui/vue-forms')
+  pack(vue, 'vue-navigation', '@palmui/vue-navigation')
+  pack(vue, 'vue-disclosure', '@palmui/vue-disclosure')
+  pack(vue, 'vue-choice', '@palmui/vue-choice')
+  pack(vue, 'vue-slider', '@palmui/vue-slider')
+  install(root, ['tokens', 'styles', 'core', 'modal', 'forms', 'popover', 'select', 'navigation', 'disclosure', 'choice', 'slider', 'vue-core', 'vue-modal', 'vue-primitives', 'vue-popover', 'vue-select', 'vue-forms', 'vue-navigation', 'vue-disclosure', 'vue-choice', 'vue-slider'])
   console.log('Palm UI gallery dependencies installed from pinned public commits.')
 } finally {
   rmSync(temp, { recursive: true, force: true, maxRetries: 3 })

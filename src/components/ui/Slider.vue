@@ -1,25 +1,3 @@
-<script setup lang="ts" generic="Value extends SliderValue = number">
-import { computed } from 'vue'
-import ElasticSlider from './slider/ElasticSlider.vue'
-import TrackSlider from './slider/TrackSlider.vue'
-import type { SliderProps, SliderValue } from './slider/types'
-
-defineOptions({ inheritAttrs: false })
-const props = withDefaults(defineProps<SliderProps<Value>>(), { showValueLabel: true })
-const model = defineModel<Value>()
-const emit = defineEmits<{ commit: [value: Value] }>()
-const suppliedValue = computed(() => model.value ?? props.defaultValue)
-const elastic = computed(() => props.variant !== 'track' && props.orientation !== 'vertical' && !Array.isArray(suppliedValue.value))
-
-function update(value: SliderValue | undefined) {
-  if (value !== undefined) model.value = value as Value
-}
+<script lang="ts">
+export { Slider as default } from '@palmui/vue-slider'
 </script>
-
-<template>
-  <ElasticSlider v-if="elastic" v-bind="$attrs" :label="label ?? 'Значение'" :min="min" :max="max" :step="step"
-    :disabled="disabled" :readonly="readonly" :name="name" :form="form"
-    :model-value="typeof suppliedValue === 'number' ? suppliedValue : 0" @update:model-value="update" />
-  <TrackSlider v-else v-bind="{ ...$attrs, ...props }" :model-value="model"
-    @update:model-value="update" @commit="emit('commit', $event as Value)" />
-</template>
