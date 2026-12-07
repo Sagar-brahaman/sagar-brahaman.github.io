@@ -122,9 +122,9 @@ export type { PhoneCountry, PhoneCountryOption, PhoneCountryDisplay, PhoneInputV
 export { default as Field } from './Field.vue'
 export { default as InputGroup } from './InputGroup.vue'
 export type { InputGroupProps, InputGroupSlotContext } from './input-group.types'
-export { default as Switch } from './Switch.vue'
-export { default as Checkbox } from './Checkbox.vue'
-export { default as Radio } from './Radio.vue'
+export { Switch } from '@palmui/vue-primitives'
+export { Checkbox } from '@palmui/vue-primitives'
+export { Radio } from '@palmui/vue-primitives'
 export { default as Tabs } from './Tabs.vue'
 export { default as NavMenu } from './nav-menu/NavMenu.vue'
 export type { NavMenuProps, NavMenuItem, NavMenuLink, NavMenuEntry, NavMenuGroup, NavMenuIndicator, NavMenuListStyle } from './nav-menu/types'
@@ -136,3 +136,5 @@ export type { StepperStyle, StepperAppearance, StepperOptions } from './steppers
 // The migrated modal family is supplied by the independent Vue package.
 export { Dialog, Drawer, ModalProvider, createModalService, useModal, useModalContext } from '@palmui/vue-modal'
 export type { DrawerProps, DrawerSide, ModalService, ModalOptions, ModalHandle, ModalResult, ModalContentContext, DialogProps, ModalControls, ModalCloseReason, ModalCloseContext, ModalGuardContext, ModalInitialFocus } from '@palmui/vue-modal'
+
+export type { CheckboxProps, RadioProps, SwitchProps } from '@palmui/vue-primitives'

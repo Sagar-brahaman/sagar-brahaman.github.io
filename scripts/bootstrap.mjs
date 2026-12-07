@@ -10,10 +10,10 @@ const packed = join(temp, 'packages')
 mkdirSync(packed)
 const pins = {
   tokens: '1cf81476c9bd078bc2ac2c74eced886d48d061e4',
-  styles: 'a9b4888ada31c1969fcf4362b0880112896745c9',
-  core: '39f8f9d5bd918a6cef9960672da3b4999d658645',
+  styles: '98e1457aa50010d5544a4cac20fec6f3037b1bb2',
+  core: '0b5cd3c0a6394499a715700f7dd76bf912f3b159',
   modal: '4e15ca4c097d232856378178185569b01178b366',
-  vue: '41d808147224333940ee1b8e0d728e8a94742619',
+  vue: '8a2c4ea14de0e3a9542ea03928dc87d7ca41e5b6',
 }
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
 const run = (command, args, cwd) => execFileSync(command, args, { cwd, stdio: 'inherit', env: { ...process.env, CI: 'true' } })
