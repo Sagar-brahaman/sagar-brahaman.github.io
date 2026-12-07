@@ -1,18 +1,20 @@
 # Avatar и AvatarGroup
 
+Подключите `@palmui/tokens/palm.css`, `@palmui/styles/index.css` (или `tones.css` и `avatar.css`) и независимый пакет `@palmui/vue-primitives`.
+
 ```vue
 <script setup lang="ts">
-import { Avatar, AvatarGroup, type AvatarGroupItem } from '@/components/ui'
+import { Avatar, AvatarGroup, type AvatarGroupItem } from '@palmui/vue-primitives'
 
 const members: AvatarGroupItem[] = [
-  { id: 1, name: 'Александр Морозов', src: '/avatars/alexander.jpg' },
+  { id: 1, name: 'Александр Морозов', src: '/avatars/alexander.svg' },
   { id: 2, name: 'Анна Волкова', tone: 'blue' },
   { id: 3, name: 'Иван Соколов', tone: 'green' },
 ]
 </script>
 
 <template>
-  <Avatar name="Александр Морозов" src="/avatars/alexander.jpg" />
+  <Avatar name="Александр Морозов" src="/avatars/alexander.svg" />
   <AvatarGroup :items="members" :max="2" label="Команда проекта" />
 </template>
 ```

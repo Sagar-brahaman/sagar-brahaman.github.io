@@ -1,10 +1,5 @@
 import type { Component } from 'vue'
-import type { Tone } from './types'
-
-export type ProgressVariant = 'bar' | 'segmented' | 'ring'
-export type SpinnerVariant = 'ring' | 'youtube' | 'dots' | 'bars' | 'pulse' | 'orbit' | 'spokes'
-export type FeedbackSize = 'sm' | 'md' | 'lg'
-export type FeedbackTone = Tone | 'current'
+export type { ProgressVariant, SpinnerVariant, FeedbackSize, FeedbackTone } from '@palmui/vue-primitives'
 
 export interface TourStep {
   id: string

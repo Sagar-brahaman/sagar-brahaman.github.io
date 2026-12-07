@@ -39,7 +39,8 @@
     "@palmui/core": "^0.1.0",
     "@palmui/modal": "^0.1.0",
     "@palmui/vue-core": "^0.1.0",
-    "@palmui/vue-modal": "^0.1.0"
+    "@palmui/vue-modal": "^0.1.0",
+    "@palmui/vue-primitives": "^0.1.0"
   },
   "devDependencies": {
     "@playwright/test": "1.65.0",

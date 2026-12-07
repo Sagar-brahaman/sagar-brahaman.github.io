@@ -1,4 +1,4 @@
-export type Tone = 'white' | 'blue' | 'accent' | 'green' | 'yellow' | 'red'
+export type { Tone } from '@palmui/vue-primitives'
 export type Appearance = 'subtle' | 'filled' | 'transparent' | 'transparent-strong' | 'borderless' | 'borderless-raised'
 export type FieldSize = 'sm' | 'md' | 'lg'
 export type FieldVariant = 'standard' | 'underline'

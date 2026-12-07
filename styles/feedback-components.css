@@ -282,8 +282,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .palm-ui-setup-checklist__chevron, .palm-ui-setup-checklist__details, .palm-ui-setup-checklist__details[inert] .palm-ui-setup-checklist__clip { transition: none; }
-  .palm-ui-progress *, .palm-ui-spinner *, .palm-ui-notification-bell * { animation: none !important; transition: none !important; }
-  .palm-ui-progress[data-indeterminate] .palm-ui-progress__fill { inset-inline-start: 32%; transform: none; }
+  .palm-ui-notification-bell * { animation: none !important; transition: none !important; }
   .palm-ui-notification-bell__waves, .palm-ui-notification-bell__digit--previous { display: none; }
   .palm-ui-comment-subscription__icon[data-ringing] { animation: none; }
 }
@@ -291,7 +290,6 @@
   .palm-ui-setup-checklist__list > [data-active] { outline: 1px solid Highlight; outline-offset: -1px; }
   .palm-ui-setup-checklist__optional { outline: var(--palm-control-border-width) solid CanvasText; outline-offset: -1px; }
   .palm-ui-setup-checklist__check input:checked + span { border-color: Highlight; color: Highlight; }
-  .palm-ui-progress__track, .palm-ui-progress__segment, .palm-ui-notification-bell__count { border: 1px solid CanvasText; }
-  .palm-ui-progress__fill, .palm-ui-progress__segment[data-filled], .palm-ui-spinner__part { background: Highlight; }
+  .palm-ui-notification-bell__count { border: 1px solid CanvasText; }
   .palm-ui-button.palm-ui-comment-subscription[aria-pressed="true"] { border-color: Highlight; }
 }

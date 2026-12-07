@@ -847,11 +847,14 @@ const groups = computed(() => scopes
     if (values.showActions) declarations.push(`const action = ${js(str('action'))}`)
     declarations.push(`const items: NavMenuItem[] = ${js(navMenuExample(str('layout'), str('listStyle'), {}, t))}`)
     template = `<NavMenu v-model="value" :items="items" ${attrs(['label','indicator','underlineOrigin','viewport','size','align','mobileBreakpoint','delayDuration','skipDelayDuration','modal','defaultMobileOpen','currentPath'])}>\n  <template #brand><a href="#home">{{ brand }}</a></template>\n  ${values.showActions ? `<template #actions>${component('Button', [], 'size="sm"', '{{ action }}')}</template>` : ''}\n</NavMenu>`
-  } else return '<!-- Стили и CSS-переменные подключаются из design-tokens/dist/palm.css -->'
+  } else return '<!-- Стили и CSS-переменные подключаются из @palmui/tokens/palm.css и @palmui/styles/index.css -->'
   const migrated = new Set(['Dialog', 'Drawer', 'ModalProvider', 'createModalService', 'useModal', 'useModalContext', 'type ModalControls', 'type ModalCloseReason', 'type ModalGuardContext', 'type ModalResult'])
   const modalImports = [...imports].filter(name => migrated.has(name))
   for (const name of modalImports) imports.delete(name)
-  const script = `${vue.size ? `import { ${[...vue].join(', ')} } from 'vue'\n` : ''}${extraImports}${imports.size ? `import { ${[...imports].join(', ')} } from '@/components/ui'\n` : ''}${modalImports.length ? `import { ${modalImports.join(', ')} } from '@palmui/vue-modal'\n` : ''}${declarations.length ? `\n${declarations.join('\n')}\n` : ''}`
+  const primitiveNames = new Set(['Avatar', 'AvatarGroup', 'Badge', 'Progress', 'Spinner', 'type AvatarProps', 'type AvatarGroupProps', 'type AvatarGroupItem', 'type AvatarGroupLayout', 'type AvatarShape', 'type AvatarSize', 'type BadgeProps', 'type ProgressProps', 'type SpinnerProps', 'type ProgressVariant', 'type SpinnerVariant', 'type FeedbackSize', 'type FeedbackTone', 'type Tone'])
+  const primitiveImports = [...imports].filter(name => primitiveNames.has(name))
+  for (const name of primitiveImports) imports.delete(name)
+  const script = `${vue.size ? `import { ${[...vue].join(', ')} } from 'vue'\n` : ''}${extraImports}${imports.size ? `import { ${[...imports].join(', ')} } from '@/components/ui'\n` : ''}${modalImports.length ? `import { ${modalImports.join(', ')} } from '@palmui/vue-modal'\n` : ''}${primitiveImports.length ? `import { ${primitiveImports.join(', ')} } from '@palmui/vue-primitives'\n` : ''}${declarations.length ? `\n${declarations.join('\n')}\n` : ''}`
   const style = extraStyles ? `\n\n<style>\n${extraStyles}\n</style>` : ''
   return `<script setup lang="ts">\n${script}</script>\n\n<template>\n${template.split('\n').map(line => `  ${line}`).join('\n')}\n</template>${style}`
 }

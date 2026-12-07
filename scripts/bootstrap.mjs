@@ -10,10 +10,10 @@ const packed = join(temp, 'packages')
 mkdirSync(packed)
 const pins = {
   tokens: '1cf81476c9bd078bc2ac2c74eced886d48d061e4',
-  styles: 'a83d70fb5d7b7d7603b60ffc36532ccc4089670e',
+  styles: 'f03429586e2f6c6164c90eed02f62cc7b090000a',
   core: '39f8f9d5bd918a6cef9960672da3b4999d658645',
   modal: '4e15ca4c097d232856378178185569b01178b366',
-  vue: '2590b9b0a1fc76064e5d6c563e4dede51752b6f8',
+  vue: 'bea5355236ccb147e3d05eb23fcf6d8f90bbfacf',
 }
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
 const run = (command, args, cwd) => execFileSync(command, args, { cwd, stdio: 'inherit', env: { ...process.env, CI: 'true' } })
@@ -43,12 +43,13 @@ try {
   const modal = checkout('modal')
   install(modal, ['core', 'tokens']); pack(modal, 'modal')
   const vue = checkout('vue')
-  install(vue, ['core', 'tokens', 'modal'])
+  install(vue, ['core', 'tokens', 'styles', 'modal'])
   run(npm, ['run', 'build', '--workspace', '@palmui/vue-core'], vue)
   run(npm, ['run', 'build', '--workspace', '@palmui/vue-modal'], vue)
   pack(vue, 'vue-core', '@palmui/vue-core')
   pack(vue, 'vue-modal', '@palmui/vue-modal')
-  install(root, ['tokens', 'styles', 'core', 'modal', 'vue-core', 'vue-modal'])
+  pack(vue, 'vue-primitives', '@palmui/vue-primitives')
+  install(root, ['tokens', 'styles', 'core', 'modal', 'vue-core', 'vue-modal', 'vue-primitives'])
   console.log('Palm UI gallery dependencies installed from pinned public commits.')
 } finally {
   rmSync(temp, { recursive: true, force: true, maxRetries: 3 })

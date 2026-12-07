@@ -71,3 +71,34 @@ test('Vanilla dialog and drawer are selectable, keep the same guard, and export 
   await page.keyboard.press('Escape')
   await expect(guarded).toHaveCount(1)
 })
+
+test('migrated presentation primitives render and generate package-based examples', async ({ page }) => {
+  for (const [id, selector] of [
+    ['avatar', '.palm-ui-avatar'],
+    ['avatar-group', '.palm-ui-avatar-group'],
+    ['progress', '.palm-ui-progress'],
+    ['spinner', '.palm-ui-spinner'],
+    ['feedback', '.palm-ui-badge'],
+  ]) {
+    await page.goto('/#' + id)
+    await expect(page.locator('.sidebar-link[aria-current="location"]')).toHaveAttribute('href', '#' + id)
+    await expect(page.locator('.preview-example ' + selector).first()).toBeVisible()
+    await page.getByRole('tab', { name: 'Код', exact: true }).click()
+    await expect(page.locator('.playground-code')).toContainText('@palmui/vue-primitives')
+  }
+})
+
+test('shared progress styles preserve visible indeterminate state in reduced motion and forced colors', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce', forcedColors: 'active' })
+  await page.goto('/?indeterminate=true#progress')
+  const fill = page.locator('.preview-example .palm-ui-progress__fill').first()
+  await expect(fill).toBeVisible()
+  expect(await fill.evaluate(el => getComputedStyle(el).animationName)).toBe('none')
+  const ratio = await fill.evaluate(el => el.getBoundingClientRect().width / el.parentElement!.getBoundingClientRect().width)
+  expect(ratio).toBeGreaterThan(0.3)
+  expect(ratio).toBeLessThan(0.4)
+  await page.goto('/?variant=spokes#spinner')
+  const part = page.locator('.preview-example .palm-ui-spinner__part').first()
+  await expect(part).toBeVisible()
+  expect(await part.evaluate(el => getComputedStyle(el).animationName)).toBe('none')
+})

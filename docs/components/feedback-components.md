@@ -1,6 +1,6 @@
 # Загрузка, онбординг и уведомления
 
-Экспортируйте компоненты из `@/components/ui` и подключите канонические `dist/palm.css`, `styles/components.css` и `styles/feedback-components.css`.
+`Progress` и `Spinner` экспортируются из независимого `@palmui/vue-primitives`; подключите `@palmui/tokens/palm.css` и `@palmui/styles/progress.css`. Остальные компоненты этого раздела пока доступны в переходном слое галереи `@/components/ui` и требуют его `styles/feedback-components.css`.
 
 | Компонент | Основной API |
 | --- | --- |
