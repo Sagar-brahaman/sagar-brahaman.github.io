@@ -87,7 +87,7 @@ npm run dev</code></pre>
         <section id="docs-api">
           <h2>{{ t('API компонентов') }}</h2>
           <p>Пакеты <code>@palmui/tokens</code>, <code>@palmui/styles</code>, <code>@palmui/modal</code> и <code>@palmui/vue-modal</code> подключаются из независимых репозиториев. Остальная коллекция временно использует исходные реализации галереи.</p>
-          <p><a href="https://github.com/palmui/vue/tree/main/packages/modal">Vue Modal API</a> · <a href="https://github.com/palmui/modal">Vanilla Modal API</a></p>
+          <p><a href="https://github.com/palmui/vue/tree/main/packages/modal">Vue Modal API</a> · <a href="https://github.com/palmui/modal">Vanilla Modal API</a> · <a href="?renderer=vanilla#overlays">Vanilla JS Modal</a></p>
           <ul><li v-for="name in componentDocs" :key="name"><a :href="'/docs/components/' + name" target="_blank" rel="noopener">{{ name.replace(/\.md$/, '') }}</a> · <a :href="'https://github.com/palmui/palmui.github.io/blob/main/docs/components/' + name" target="_blank" rel="noopener">GitHub</a></li></ul>
         </section>
       </article>

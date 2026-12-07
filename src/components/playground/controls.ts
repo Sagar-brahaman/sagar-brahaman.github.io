@@ -97,6 +97,7 @@ export function visibleControls(definition: PlaygroundDefinition, values: Playgr
     }
     if (id === 'feedback' && key === 'title') return values.control === 'alert'
     if (id === 'top-menu' && key === 'action') return values.showActions === true
+    if (definition.family === 'overlay' && values.renderer === 'vanilla' && ['api', 'keepMounted'].includes(key)) return false
     if (definition.family === 'overlay' && ['closeOnEsc', 'closeOnBackdrop'].includes(key)) return values.persistent !== true
     if (id === 'tone-picker' && key === 'disableRed') return values.palette !== 'brand'
     if (id === 'data-filters' && (key === 'allowOr' || key === 'allowGroups')) return values.variant !== 'fields'

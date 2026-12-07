@@ -5,7 +5,7 @@ import IconButton from '../ui/IconButton.vue'
 import type { highlightVue } from './highlightVue'
 import { useGalleryPreferences } from '../../data/galleryPreferences'
 
-const { source } = defineProps<{ source: string }>()
+const { source, language = 'vue' } = defineProps<{ source: string; language?: 'vue' | 'javascript' }>()
 const emit = defineEmits<{ notify: [message: string] }>()
 const { t } = useGalleryPreferences()
 const tokenize = shallowRef<typeof highlightVue>()
@@ -18,7 +18,7 @@ async function copyCode() {
   try {
     await navigator.clipboard.writeText(text)
     copied.value = text === source
-    emit('notify', 'Vue-пример скопирован')
+    emit('notify', language === 'vue' ? 'Vue-пример скопирован' : 'Пример JavaScript скопирован')
   } catch {
     emit('notify', 'Не удалось скопировать. Выделите и скопируйте код вручную.')
   }
@@ -34,7 +34,7 @@ onMounted(async () => {
 
 const tokens = computed(() => {
   try {
-    return tokenize.value?.(source)
+    return tokenize.value?.(source, language)
   } catch {
     return undefined
   }

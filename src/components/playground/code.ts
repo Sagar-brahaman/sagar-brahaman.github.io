@@ -29,11 +29,62 @@ import { localizedTagInputLabels, tagInputItems } from './tagInputExample'
 import { timelineExample, timelineExampleLabels, treeExample, treeExampleLabels } from './structureExample'
 import { pollExampleLabels, pollOptions, pollQuestion } from './pollExample'
 import { localizedFileUploadLabels } from './fileUploadExample'
+import { nativeOverlayOptions } from './overlayExample'
 const js = (value: unknown) => JSON.stringify(value, null, 2)?.replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029') ?? 'null'
 const html = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 const kebab = (key: string) => key.replace(/[A-Z]/g, char => `-${char.toLowerCase()}`)
+function nativeOverlayCode(id: string, values: PlaygroundValues, t: (message: string) => string): string {
+  const options = nativeOverlayOptions(id, values)
+  return [
+    "import '@palmui/tokens/palm.css'",
+    "import '@palmui/styles/index.css'",
+    "import '@palmui/modal/styles.css'",
+    "import { mountModalHost } from '@palmui/modal'",
+    '',
+    "const host = mountModalHost(document.body)",
+    "const trigger = document.createElement('button')",
+    "trigger.type = 'button'",
+    "trigger.className = 'palm-ui-button palm-ui-button--primary'",
+    'trigger.textContent = ' + js(String(values.trigger ?? '')),
+    '',
+    "function render(content, { close, cancel }) {",
+    "  const label = document.createElement('label')",
+    "  label.className = 'palm-ui-field'",
+    '  label.textContent = ' + js(t('Название')),
+    "  const input = document.createElement('input')",
+    "  input.className = 'palm-ui-input'",
+    "  input.value = 'Palm Studio'",
+    "  label.append(input)",
+    "  const save = document.createElement('button')",
+    "  save.type = 'button'",
+    "  save.className = 'palm-ui-button palm-ui-button--primary'",
+    '  save.textContent = ' + js(t('Сохранить')),
+    "  save.onclick = () => close(input.value)",
+    "  const dismiss = document.createElement('button')",
+    "  dismiss.type = 'button'",
+    "  dismiss.className = 'palm-ui-button palm-ui-button--secondary'",
+    '  dismiss.textContent = ' + js(t('Отмена')),
+    "  dismiss.onclick = () => cancel()",
+    "  content.append(label, dismiss, save)",
+    "}",
+    '',
+    'const options = ' + js(options),
+    'trigger.onclick = async () => {',
+    '  const handle = host.service.open({',
+    '    ...options, render,',
+    ...(values.preventClose ? ['    beforeClose: () => false,'] : []),
+    '  })',
+    '  console.log(await handle.closed)',
+    '}',
+    'document.body.append(trigger)',
+    '',
+    '// On teardown: host.destroy(); trigger.remove()',
+  ].join('\n')
+}
+
 /** Export a small, standalone example, not the playground implementation. */
 export function exampleCode(definition: PlaygroundDefinition, values: PlaygroundValues, t: (message: string) => string = message => message, language: GalleryLanguage = 'ru', previewRadius?: PreviewEnvironment['radius']): string {
+  if (definition.family === 'overlay' && values.renderer === 'vanilla') return nativeOverlayCode(definition.id, values, t)
   const imports = new Set<string>(), vue = new Set<string>(), declarations: string[] = []
   const id = definition.id, str = (key: string) => String(values[key] ?? '')
   const activeKeys = new Set(visibleControls(definition, values).map(field => field.key))
@@ -705,12 +756,12 @@ const groups = computed(() => scopes
     template = component('Select', ['label', 'placeholder', 'variant', 'appearance', 'size', 'disabled', 'error', 'required', 'searchable', 'showSelectAll', 'clearable', 'toggleSelect', 'alignItemWithTrigger', 'nullable', 'virtual', 'maxTagRows'].filter(key => key !== 'searchable' || str('variant') !== 'alternative'), binding, slots || undefined)
   } else if (definition.family === 'overlay') {
     vue.add('shallowRef'); declarations.push('const open = shallowRef(false)')
-    imports.add('Button')
+    extraImports = "import '@palmui/tokens/palm.css'\nimport '@palmui/styles/index.css'\nimport '@palmui/modal/styles.css'\n"
     declarations.push(`const trigger = ${js(str('trigger'))}`)
     let binding = 'v-model="open"', click = 'open = true'
     if (str('api') === 'imperative') { vue.add('useTemplateRef'); imports.add('type ModalControls'); declarations.push("const overlay = useTemplateRef<ModalControls>('overlay')"); binding += ' ref="overlay"'; click = 'overlay?.open()' }
-    const body = component('Field', [], 'label="Название" v-slot="field"', component('Input', [], ':id="field.id"'))
-    template = `<Button @click="${click}">{{ trigger }}</Button>\n` + component(definition.component, ['title', 'description', 'compact', 'persistent', 'closeOnEsc', 'closeOnBackdrop', 'lockScroll', 'focusTrap', 'returnFocus', 'keepMounted', ...(id === 'drawer' ? ['side', 'size'] : ['width'])], `${binding}${values.preventClose ? ' :before-close="() => false"' : ''}`, `\n  ${body}\n  <template #footer="{ close }"><Button @click="close()">Готово</Button></template>\n`)
+    const body = '<label class="palm-ui-field"><span class="palm-ui-field__label">' + html(t('Название')) + '</span><input class="palm-ui-input" /></label>'
+    template = `<button type="button" class="palm-ui-button palm-ui-button--primary" @click="${click}">{{ trigger }}</button>\n` + component(definition.component, ['title', 'description', 'compact', 'persistent', 'closeOnEsc', 'closeOnBackdrop', 'lockScroll', 'focusTrap', 'returnFocus', 'keepMounted', ...(id === 'drawer' ? ['side', 'size'] : ['width'])], `${binding}${values.preventClose ? ' :before-close="() => false"' : ''}`, `\n  ${body}\n  <template #footer="{ close }"><button type="button" class="palm-ui-button palm-ui-button--secondary" @click="close()">${html(t('Готово'))}</button></template>\n`)
   } else if (id === 'breadcrumb') {
     for (const name of ['Breadcrumb', 'BreadcrumbList', 'BreadcrumbItem', 'BreadcrumbLink', 'BreadcrumbPage', 'BreadcrumbSeparator']) imports.add(name)
     declarations.push(`const home = ${js(str('home'))}`, `const section = ${js(str('section'))}`, `const page = ${js(str('page'))}`)

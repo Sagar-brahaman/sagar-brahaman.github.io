@@ -12,5 +12,5 @@ const source = computed(() => exampleCode(definition, values, t, language.value,
 </script>
 
 <template>
-  <PlaygroundCode :source="source" @notify="emit('notify', $event)" />
+  <PlaygroundCode :source="source" :language="definition.family === 'overlay' && values.renderer === 'vanilla' ? 'javascript' : 'vue'" @notify="emit('notify', $event)" />
 </template>

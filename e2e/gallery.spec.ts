@@ -17,6 +17,7 @@ test('all catalog entries have a working root hash route', async ({ page }) => {
     await page.evaluate(id => { location.hash = id }, item.id)
     await expect(page.locator('.sidebar-link[aria-current="location"]'), item.id).toHaveAttribute('href', '#' + item.id)
     await expect(page.locator('.playground-main'), item.id).toContainText(item.title)
+    await expect(page.locator('.preview-example > *').first(), item.id).toBeAttached()
   }
   expect(errors).toEqual([])
 })
@@ -44,4 +45,29 @@ test('modal and drawer routes use the independent adapter and native dialog', as
     await page.keyboard.press('Escape')
     await expect(dialog).toHaveCount(0)
   }
+})
+
+test('Vanilla dialog and drawer are selectable, keep the same guard, and export independent JavaScript', async ({ page }) => {
+  for (const id of ['overlays', 'drawer']) {
+    await page.goto('/?renderer=vanilla#' + id)
+    const preview = page.locator('[data-renderer="vanilla"]')
+    await expect(preview).toBeVisible()
+    await preview.getByRole('button').first().click()
+    const dialog = page.locator('dialog[open]')
+    await expect(dialog).toHaveCount(1)
+    if (id === 'drawer') await expect(dialog).toHaveAttribute('data-side', 'right')
+    await expect(dialog.getByRole('textbox')).toBeFocused()
+    await dialog.getByRole('textbox').fill('Vanilla project')
+    await dialog.getByRole('button', { name: 'Сохранить', exact: true }).click()
+    await expect(dialog).toHaveCount(0)
+    await page.getByRole('tab', { name: 'Код', exact: true }).click()
+    await expect(page.locator('.playground-code')).toContainText('mountModalHost')
+    await expect(page.locator('.playground-code')).not.toContainText('@/components/ui')
+  }
+  await page.goto('/?renderer=vanilla&preventClose=true#overlays')
+  await page.locator('[data-renderer="vanilla"] button').first().click()
+  const guarded = page.locator('dialog[open]')
+  await expect(guarded).toHaveCount(1)
+  await page.keyboard.press('Escape')
+  await expect(guarded).toHaveCount(1)
 })

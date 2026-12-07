@@ -1,6 +1,7 @@
 import { createHighlighterCoreSync, type ThemeRegistration } from '@shikijs/core'
 import { createJavaScriptRegexEngine } from '@shikijs/engine-javascript'
 import vue from '@shikijs/langs/vue'
+import javascript from '@shikijs/langs/javascript'
 
 const theme: ThemeRegistration = {
   name: 'palm',
@@ -19,11 +20,11 @@ const theme: ThemeRegistration = {
 
 const highlighter = createHighlighterCoreSync({
   engine: createJavaScriptRegexEngine(),
-  langs: [vue],
+  langs: [vue, javascript],
   themes: [theme],
 })
 
-export function highlightVue(source: string) {
-  const lines = highlighter.codeToTokensBase(source, { lang: 'vue', theme: 'palm' })
+export function highlightVue(source: string, language: 'vue' | 'javascript' = 'vue') {
+  const lines = highlighter.codeToTokensBase(source, { lang: language, theme: 'palm' })
   return lines.flatMap((line, index) => index === 0 ? line : [{ content: '\n', offset: -1 }, ...line])
 }
