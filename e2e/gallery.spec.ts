@@ -135,3 +135,30 @@ test('breadcrumb disclosure still closes on Escape and restores focus', async ({
   await expect(trigger).toHaveAttribute('aria-expanded', 'false')
   await expect(trigger).toBeFocused()
 })
+
+test('provided Palm UI mark retains its cutouts, theme contrast and aspect ratio', async ({ page }) => {
+  await page.goto('/')
+  const logo = page.locator('.gallery-header .gallery-wordmark')
+  await expect(logo).toBeVisible()
+  expect(await logo.evaluate(el => {
+    const css = getComputedStyle(el)
+    return css.maskImage.includes('palm-ui-transparent-cutout') || css.maskImage.startsWith('url("data:image/svg+xml')
+  })).toBe(true)
+  for (const theme of ['midnight', 'graphite', 'ember', 'slate', 'carbon', 'smoke', 'porcelain', 'paper']) {
+    await page.locator('.gallery-root').evaluate((el, theme) => el.setAttribute('data-palm-theme', theme), theme)
+    const metrics = await logo.evaluate(el => {
+      const css = getComputedStyle(el)
+      const bounds = el.getBoundingClientRect()
+      const canvas = getComputedStyle(document.querySelector('.gallery-header')!)
+      return { ratio: bounds.width / bounds.height, foreground: css.backgroundColor, surface: canvas.backgroundColor, mask: css.maskImage }
+    })
+    expect(metrics.ratio).toBeCloseTo(748 / 280, 2)
+    expect(metrics.foreground).not.toBe(metrics.surface)
+    expect(metrics.mask).not.toBe('none')
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await page.goto('/#buttons')
+  const sidebar = page.locator('.gallery-sidebar .gallery-wordmark')
+  await expect(sidebar).toBeAttached()
+  expect(await sidebar.evaluate(el => getComputedStyle(el).maskImage)).not.toBe('none')
+})
