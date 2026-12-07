@@ -1,0 +1,25 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useGalleryPreferences } from '../../data/galleryPreferences'
+import Timeline from '../ui/Timeline.vue'
+import TreeView from '../ui/TreeView.vue'
+import type { TimelineVariant } from '../ui/timeline.types'
+import type { TreeSelectionMode } from '../ui/tree-view.types'
+import { timelineExample, timelineExampleLabels, treeExample, treeExampleLabels } from './structureExample'
+import type { PlaygroundValues } from './types'
+
+const { id, values } = defineProps<{ id: string; values: PlaygroundValues }>()
+const { language, t } = useGalleryPreferences()
+const timeline = computed(() => values.empty ? [] : timelineExample(t))
+const tree = computed(() => values.empty ? [] : treeExample(t))
+</script>
+
+<template>
+  <Timeline v-if="id === 'timeline'" class="timeline-preview" :items="timeline" :variant="values.variant as TimelineVariant"
+    :group-by-day="values.groupByDay === true" :sticky-days="values.stickyDays === true"
+    :time-position="values.timePosition === 'side' ? 'side' : 'inline'" :loading="values.loading === true"
+    :locale="language" :labels="timelineExampleLabels(t)" />
+  <TreeView v-else class="tree-view-preview" :items="tree" :label="t(String(values.label))"
+    :selection-mode="values.selectionMode as TreeSelectionMode" :searchable="values.searchable === true"
+    :labels="treeExampleLabels(t)" />
+</template>
